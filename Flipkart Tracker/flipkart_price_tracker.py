@@ -7,9 +7,16 @@ from email.mime.text import MIMEText
 MY_MAIL = os.environ["MY_MAIL"]
 MY_PASSWORD = os.environ["MY_PASS"]
 RECIEVER = os.environ["RECIEVER"]
+headers = {
+    "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
+    "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+    "Accept-Language": "en-US,en;q=0.9",
+    "Referer": "https://www.flipkart.com/"
+}
 
 
-response = requests.get("https://www.flipkart.com/lenovo-loq-intel-core-i5-13th-gen-13450hx-16-gb-512-gb-ssd-windows-11-home-6-graphics-nvidia-geforce-rtx-3050-144-hz-95-w-15irx9d2-15irx9-gaming-laptop/p/itm4a19730d181b4?pid=COMGYSFGHPSWGZSV&lid=LSTCOMGYSFGHPSWGZSV3LJ4MP&marketplace=FLIPKART&pageUID=1796259837174")
+response = requests.get(url="https://www.flipkart.com/lenovo-loq-intel-core-i5-13th-gen-13450hx-16-gb-512-gb-ssd-windows-11-home-6-graphics-nvidia-geforce-rtx-3050-144-hz-95-w-15irx9d2-15irx9-gaming-laptop/p/itm4a19730d181b4?pid=COMGYSFGHPSWGZSV&lid=LSTCOMGYSFGHPSWGZSV3LJ4MP&marketplace=FLIPKART&pageUID=1796259837174",
+                        headers=headers)
 print(response.status_code)
 
 soup = BeautifulSoup(response.text,"html.parser")
